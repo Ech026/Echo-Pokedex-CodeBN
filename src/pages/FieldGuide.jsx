@@ -63,6 +63,7 @@ export default function FieldGuide() {
   const key = offline ? "" : visible.map((p) => p.id).join(",");
 
   useEffect(() => {
+    if (offline) return;
     const controller = new AbortController();
 
     fetchIndex(controller.signal)
@@ -72,7 +73,7 @@ export default function FieldGuide() {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [offline]);
 
   useEffect(() => {
     if (!key) return;
@@ -121,7 +122,16 @@ export default function FieldGuide() {
   return (
     <>
       <h1 className="mb-4 text-2xl font-bold">Field guide</h1>
-
+      <button
+        type="button"
+        onClick={() => {
+          setOffline(!offline);
+          updateParam("page", "");
+        }}
+        className="mb-4 rounded border px-4 py-2"
+      >
+        {offline ? "Use live data" : "Use classroom sample"}
+      </button>
       <label className="mb-4 block">
         Search by name or number
         <input
@@ -175,13 +185,46 @@ export default function FieldGuide() {
 
       {offline && (
         <p role="status" className="mb-4 rounded border p-3">
-          Live data unavailable. Showing classroom sample.
+          Showing the classroom sample, not live data.
         </p>
       )}
 
       <p role="status" className="mb-4">
         {loading ? "Loading Pokémon..." : `${matches.length} Pokémon found`}
       </p>
+
+      {loading && (
+        <div
+          aria-hidden="true"
+          className={
+            view === "list"
+              ? "flex flex-col gap-3"
+              : "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          }
+        >
+          {Array.from({ length: 12 }, (_, i) => (
+            <div
+              key={i}
+              className={`animate-pulse rounded-xl bg-slate-200 motion-reduce:animate-none dark:bg-slate-700 ${
+                view === "list" ? "h-28" : "h-64"
+              }`}
+            />
+          ))}
+        </div>
+      )}
+
+      {!loading && matches.length === 0 && (
+        <div className="rounded-xl border p-6 text-center">
+          <p className="mb-3">No Pokémon match your search.</p>
+          <button
+            type="button"
+            onClick={() => setParams(view === "list" ? { view } : {})}
+            className="rounded border px-4 py-2"
+          >
+            Clear filters
+          </button>
+        </div>
+      )}
 
       {!loading && (
         <div
