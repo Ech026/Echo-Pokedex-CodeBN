@@ -36,6 +36,7 @@ export default function FieldGuide() {
 
   const q = params.get("q") ?? "";
   const type = params.get("type") ?? "";
+  const sort = params.get("sort") === "name" ? "name" : "number";
   const [typeData, setTypeData] = useState({ type: "", ids: [] });
   const typeLoading = !offline && type !== "" && typeData.type !== type;
   const query = q.trim().toLowerCase();
@@ -52,9 +53,12 @@ export default function FieldGuide() {
         : typeData.type === type && typeData.ids.includes(p.id));
     return matchesSearch && matchesType;
   });
+  const sorted = [...matches].sort((a, b) =>
+    sort === "name" ? a.name.localeCompare(b.name) : a.id - b.id,
+  );
   const totalPages = Math.max(1, Math.ceil(matches.length / 12));
   const page = Math.min(requested, totalPages);
-  const visible = matches.slice((page - 1) * 12, page * 12);
+  const visible = sorted.slice((page - 1) * 12, page * 12);
   const key = offline ? "" : visible.map((p) => p.id).join(",");
 
   useEffect(() => {
@@ -139,6 +143,17 @@ export default function FieldGuide() {
               {name}
             </option>
           ))}
+        </select>
+      </label>
+      <label className="mb-4 block">
+        Sort by
+        <select
+          value={sort}
+          onChange={(e) => updateParam("sort", e.target.value)}
+          className="mt-1 block w-full rounded border bg-white px-3 py-2 dark:bg-slate-900"
+        >
+          <option value="number">Pokédex number</option>
+          <option value="name">Name</option>
         </select>
       </label>
 
