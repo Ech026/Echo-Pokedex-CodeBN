@@ -1,9 +1,30 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { fetchIndex, fetchPokemon } from "../api/pokeapi.js";
 import PokemonCard from "../components/pokemon/PokemonCard.jsx";
 import sample from "../data/classroom-pokemon.json";
 import useDocumentTitle from "../hooks/useDocumentTitle.js";
+import { fetchIndex, fetchPokemon, fetchTypeIds } from "../api/pokeapi.js";
+
+const TYPES = [
+  "normal",
+  "fire",
+  "water",
+  "electric",
+  "grass",
+  "ice",
+  "fighting",
+  "poison",
+  "ground",
+  "flying",
+  "psychic",
+  "bug",
+  "rock",
+  "ghost",
+  "dragon",
+  "dark",
+  "steel",
+  "fairy",
+];
 
 export default function FieldGuide() {
   useDocumentTitle("Field guide");
@@ -14,14 +35,23 @@ export default function FieldGuide() {
   const [offline, setOffline] = useState(false);
 
   const q = params.get("q") ?? "";
+  const type = params.get("type") ?? "";
+  const [typeData, setTypeData] = useState({ type: "", ids: [] });
+  const typeLoading = !offline && type !== "" && typeData.type !== type;
   const query = q.trim().toLowerCase();
   const number = Number(query.replace("#", ""));
   const requested = Math.max(1, Math.floor(Number(params.get("page"))) || 1);
 
   const source = offline ? sample : (index ?? []);
-  const matches = source.filter(
-    (p) => p.name.includes(query) || p.id === number,
-  );
+  const matches = source.filter((p) => {
+    const matchesSearch = p.name.includes(query) || p.id === number;
+    const matchesType =
+      type === "" ||
+      (offline
+        ? p.types.includes(type)
+        : typeData.type === type && typeData.ids.includes(p.id));
+    return matchesSearch && matchesType;
+  });
   const totalPages = Math.max(1, Math.ceil(matches.length / 12));
   const page = Math.min(requested, totalPages);
   const visible = matches.slice((page - 1) * 12, page * 12);
@@ -52,16 +82,37 @@ export default function FieldGuide() {
     return () => controller.abort();
   }, [key]);
 
-  const loading = !offline && (!index || (key !== "" && loaded.key !== key));
+  useEffect(() => {
+    if (!type || offline) return;
+    const controller = new AbortController();
+
+    fetchTypeIds(type, controller.signal)
+      .then((ids) => setTypeData({ type, ids }))
+      .catch(() => {
+        if (!controller.signal.aborted) setOffline(true);
+      });
+
+    return () => controller.abort();
+  }, [type, offline]);
+
+  const loading =
+    !offline && (!index || typeLoading || (key !== "" && loaded.key !== key));
   const cards = offline ? visible : key ? loaded.list : [];
 
-  function goToPage(newPage) {
+  function updateParam(name, value, options) {
     setParams((previous) => {
       const next = new URLSearchParams(previous);
-      next.set("page", newPage);
+      if (value) next.set(name, value);
+      else next.delete(name);
+      if (name !== "page") next.delete("page");
       return next;
-    });
+    }, options);
   }
+
+  function goToPage(newPage) {
+    updateParam("page", newPage);
+  }
+
   return (
     <>
       <h1 className="mb-4 text-2xl font-bold">Field guide</h1>
@@ -71,13 +122,24 @@ export default function FieldGuide() {
         <input
           type="search"
           value={q}
-          onChange={(e) =>
-            setParams(e.target.value ? { q: e.target.value } : {}, {
-              replace: true,
-            })
-          }
+          onChange={(e) => updateParam("q", e.target.value, { replace: true })}
           className="mt-1 block w-full rounded border px-3 py-2"
         />
+      </label>
+      <label className="mb-4 block">
+        Type
+        <select
+          value={type}
+          onChange={(e) => updateParam("type", e.target.value)}
+          className="mt-1 block w-full rounded border bg-white px-3 py-2 capitalize dark:bg-slate-900"
+        >
+          <option value="">All types</option>
+          {TYPES.map((name) => (
+            <option key={name} value={name}>
+              {name}
+            </option>
+          ))}
+        </select>
       </label>
 
       {offline && (
