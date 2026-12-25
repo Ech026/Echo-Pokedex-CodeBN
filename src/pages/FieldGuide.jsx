@@ -37,6 +37,7 @@ export default function FieldGuide() {
   const q = params.get("q") ?? "";
   const type = params.get("type") ?? "";
   const sort = params.get("sort") === "name" ? "name" : "number";
+  const view = params.get("view") === "list" ? "list" : "grid";
   const [typeData, setTypeData] = useState({ type: "", ids: [] });
   const typeLoading = !offline && type !== "" && typeData.type !== type;
   const query = q.trim().toLowerCase();
@@ -108,7 +109,7 @@ export default function FieldGuide() {
       const next = new URLSearchParams(previous);
       if (value) next.set(name, value);
       else next.delete(name);
-      if (name !== "page") next.delete("page");
+      if (name !== "page" && name !== "view") next.delete("page");
       return next;
     }, options);
   }
@@ -156,6 +157,21 @@ export default function FieldGuide() {
           <option value="name">Name</option>
         </select>
       </label>
+      <div className="mb-4 flex gap-2" role="group" aria-label="Layout">
+        {["grid", "list"].map((option) => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={view === option}
+            onClick={() => updateParam("view", option)}
+            className={`rounded border px-4 py-2 capitalize ${
+              view === option ? "font-bold underline" : ""
+            }`}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
 
       {offline && (
         <p role="status" className="mb-4 rounded border p-3">
@@ -168,9 +184,15 @@ export default function FieldGuide() {
       </p>
 
       {!loading && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={
+            view === "list"
+              ? "flex flex-col gap-3"
+              : "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          }
+        >
           {cards.map((item) => (
-            <PokemonCard key={item.id} pokemon={item} />
+            <PokemonCard key={item.id} pokemon={item} view={view} />
           ))}
         </div>
       )}
