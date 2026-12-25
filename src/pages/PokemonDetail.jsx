@@ -79,6 +79,13 @@ export default function PokemonDetail() {
       <p className="capitalize">{pokemon.types.join(" / ")}</p>
       <p>Height: {pokemon.height} m</p>
       <p>Weight: {pokemon.weight} kg</p>
+      <TeamButton pokemon={pokemon} />
+      <Link
+        to={`/compare?left=${pokemon.id}`}
+        className="mt-2 inline-block rounded border px-3 py-2"
+      >
+        Compare
+      </Link>
 
       <section className="mt-6 space-y-2">
         <h2 className="text-xl font-bold">Base stats</h2>

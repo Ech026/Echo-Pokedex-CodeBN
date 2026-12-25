@@ -35,8 +35,12 @@ export default function TeamProvider({ children }) {
     setTeam((current) => current.filter((p) => p.id !== id));
   }
 
+  function clear() {
+    setTeam([]);
+  }
+
   return (
-    <TeamContext.Provider value={{ team, add, remove }}>
+    <TeamContext.Provider value={{ team, add, remove, clear }}>
       {children}
     </TeamContext.Provider>
   );
