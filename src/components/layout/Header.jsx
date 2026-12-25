@@ -10,7 +10,7 @@ const links = [
 
 export default function Header() {
   return (
-    <header className="">
+    <header className="flex flex-wrap items-center justify-between gap-4 border-b p-4">
       <p className="text-lg font-bold">Pokédex Field Guide</p>
       <nav aria-label="Main">
         <ul className="flex flex-wrap gap-2">
