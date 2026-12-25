@@ -1,3 +1,6 @@
+import { Link } from "react-router";
+import TeamButton from "./TeamButton.jsx";
+
 export default function PokemonCard({ pokemon, view }) {
   const total = Object.values(pokemon.stats).reduce(
     (sum, value) => sum + value,
@@ -19,7 +22,11 @@ export default function PokemonCard({ pokemon, view }) {
       />
       <div>
         <p className="text-sm">#{String(pokemon.id).padStart(4, "0")}</p>
-        <h2 className="text-lg font-bold capitalize">{pokemon.name}</h2>
+        <h2 className="text-lg font-bold capitalize">
+          <Link to={`/pokemon/${pokemon.id}`} className="underline">
+            {pokemon.name}
+          </Link>
+        </h2>{" "}
         <p className="capitalize">{pokemon.types.join(" / ")}</p>
         <p className="text-sm">Base stat total: {total}</p>
       </div>

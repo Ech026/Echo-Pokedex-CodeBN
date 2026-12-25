@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import { useTeam } from "../../context/TeamContext.js";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 const links = [
@@ -9,6 +10,8 @@ const links = [
 ];
 
 export default function Header() {
+  const { team } = useTeam();
+
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 border-b p-4">
       <p className="text-lg font-bold">Pokédex Field Guide</p>
@@ -23,7 +26,7 @@ export default function Header() {
                   `block px-3 py-2 ${isActive ? "font-bold underline underline-offset-4" : ""}`
                 }
               >
-                {label}
+                {to === "/team" ? `${label} (${team.length})` : label}
               </NavLink>
             </li>
           ))}

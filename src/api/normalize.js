@@ -9,5 +9,6 @@ export function normalizePokemon(data) {
     image: data.sprites.other["official-artwork"].front_default,
     height: data.height / 10,
     weight: data.weight / 10,
+    abilities: data.abilities.map((item) => item.ability.name),
   };
 }
