@@ -13,7 +13,7 @@ export default function Header() {
   const { team } = useTeam();
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b p-4">
+    <header className="flex flex-wrap items-center justify-between gap-4 border-b p-4 bg-surface">
       <p className="text-lg font-bold">Pokédex Field Guide</p>
       <nav aria-label="Main">
         <ul className="flex flex-wrap gap-2">

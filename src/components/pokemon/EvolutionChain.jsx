@@ -11,10 +11,18 @@ function Stage({ stage, currentId }) {
       <Link
         to={`/pokemon/${stage.id}`}
         aria-current={current ? "page" : undefined}
-        className={`my-1 inline-block rounded px-3 py-2 capitalize ${
+        className={`my-1 inline-flex items-center gap-2 rounded px-3 py-1 capitalize ${
           current ? "border-2 font-bold" : "border"
         }`}
       >
+        <img
+          src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${stage.id}.png`}
+          alt=""
+          width="48"
+          height="48"
+          loading="lazy"
+          className="h-12 w-12 object-contain [image-rendering:pixelated]"
+        />
         {stage.name} {current && "(current)"}
       </Link>
       {stage.next.length > 0 && (

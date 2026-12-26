@@ -1,4 +1,5 @@
 import { getMatchups } from "../../lib/typeChart.js";
+import TypeBadge from "./TypeBadge.jsx";
 
 export default function TypeMatchups({ types }) {
   const { weak, resist, immune } = getMatchups(types);
@@ -19,8 +20,8 @@ export default function TypeMatchups({ types }) {
           ) : (
             <ul className="flex flex-wrap gap-2">
               {list.map(({ type, value }) => (
-                <li key={type} className="rounded border px-2 py-1 capitalize">
-                  {type} {value}×
+                <li key={type} className="px-2 py-1 capitalize">
+                  <TypeBadge type={type} /> {value}×
                 </li>
               ))}
             </ul>

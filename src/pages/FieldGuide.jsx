@@ -121,66 +121,75 @@ export default function FieldGuide() {
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Field guide</h1>
-      <button
-        type="button"
-        onClick={() => {
-          setOffline(!offline);
-          updateParam("page", "");
-        }}
-        className="mb-4 rounded border px-4 py-2"
-      >
-        {offline ? "Use live data" : "Use classroom sample"}
-      </button>
-      <label className="mb-4 block">
-        Search by name or number
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => updateParam("q", e.target.value, { replace: true })}
-          className="mt-1 block w-full rounded border px-3 py-2"
-        />
-      </label>
-      <label className="mb-4 block">
-        Type
-        <select
-          value={type}
-          onChange={(e) => updateParam("type", e.target.value)}
-          className="mt-1 block w-full rounded border bg-white px-3 py-2 capitalize dark:bg-slate-900"
-        >
-          <option value="">All types</option>
-          {TYPES.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="mb-4 block">
-        Sort by
-        <select
-          value={sort}
-          onChange={(e) => updateParam("sort", e.target.value)}
-          className="mt-1 block w-full rounded border bg-white px-3 py-2 dark:bg-slate-900"
-        >
-          <option value="number">Pokédex number</option>
-          <option value="name">Name</option>
-        </select>
-      </label>
-      <div className="mb-4 flex gap-2" role="group" aria-label="Layout">
-        {["grid", "list"].map((option) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={view === option}
-            onClick={() => updateParam("view", option)}
-            className={`rounded border px-4 py-2 capitalize ${
-              view === option ? "font-bold underline" : ""
-            }`}
+      <div className="mb-4 flex flex-wrap items-end gap-3">
+        <label className="min-w-52 flex-1">
+          Search by name or number
+          <input
+            type="search"
+            value={q}
+            onChange={(e) =>
+              updateParam("q", e.target.value, { replace: true })
+            }
+            className="mt-1 block w-full rounded-lg border bg-surface px-3 py-2"
+          />
+        </label>
+
+        <label>
+          Type
+          <select
+            value={type}
+            onChange={(e) => updateParam("type", e.target.value)}
+            className="mt-1 block rounded-lg border bg-surface px-3 py-2 capitalize"
           >
-            {option}
-          </button>
-        ))}
+            <option value="">All types</option>
+            {TYPES.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label>
+          Sort by
+          <select
+            value={sort}
+            onChange={(e) => updateParam("sort", e.target.value)}
+            className="mt-1 block rounded-lg border bg-surface px-3 py-2"
+          >
+            <option value="number">Pokédex number</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+
+        <div className="flex gap-2" role="group" aria-label="Layout">
+          {["grid", "list"].map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={view === option}
+              onClick={() => updateParam("view", option)}
+              className={`rounded-lg border px-4 py-2 capitalize ${
+                view === option
+                  ? "bg-accent font-bold text-on-accent"
+                  : "bg-surface"
+              }`}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setOffline(!offline);
+            updateParam("page", "");
+          }}
+          className="rounded-lg border bg-surface px-4 py-2"
+        >
+          {offline ? "Use live data" : "Use classroom sample"}
+        </button>
       </div>
 
       {offline && (
@@ -248,7 +257,7 @@ export default function FieldGuide() {
             type="button"
             onClick={() => goToPage(page - 1)}
             disabled={page === 1}
-            className="rounded border px-4 py-2 disabled:opacity-40"
+            className="rounded border bg-surface px-4 py-2 disabled:opacity-40"
           >
             Previous
           </button>
@@ -259,7 +268,7 @@ export default function FieldGuide() {
             type="button"
             onClick={() => goToPage(page + 1)}
             disabled={page === totalPages}
-            className="rounded border px-4 py-2 disabled:opacity-40"
+            className="rounded border bg-surface px-4 py-2 disabled:opacity-40"
           >
             Next
           </button>

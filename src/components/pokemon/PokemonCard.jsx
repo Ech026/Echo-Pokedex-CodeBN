@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import TeamButton from "./TeamButton.jsx";
+import TypeBadge from "./TypeBadge";
 
 export default function PokemonCard({ pokemon, view }) {
   const total = Object.values(pokemon.stats).reduce(
@@ -10,7 +10,7 @@ export default function PokemonCard({ pokemon, view }) {
 
   return (
     <article
-      className={`rounded-xl border p-4 ${
+      className={`rounded-xl bg-surface border p-4 ${
         isList ? "flex items-center gap-4" : "text-center"
       }`}
     >
@@ -24,10 +24,12 @@ export default function PokemonCard({ pokemon, view }) {
         <p className="text-sm">#{String(pokemon.id).padStart(4, "0")}</p>
         <h2 className="text-lg font-bold capitalize">
           <Link to={`/pokemon/${pokemon.id}`} className="underline">
-            {pokemon.name}
+            {pokemon.name} <span>↗</span>
           </Link>
         </h2>{" "}
-        <p className="capitalize">{pokemon.types.join(" / ")}</p>
+        {pokemon.types.map((type) => (
+          <TypeBadge key={type} type={type} />
+        ))}
         <p className="text-sm">Base stat total: {total}</p>
       </div>
     </article>

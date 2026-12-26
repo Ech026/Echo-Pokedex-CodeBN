@@ -7,6 +7,7 @@ import StatBar from "../components/pokemon/StatBar.jsx";
 import TypeMatchups from "../components/pokemon/TypeMatchups.jsx";
 import PokemonFacts from "../components/pokemon/PokemonFacts.jsx";
 import TeamButton from "../components/pokemon/TeamButton.jsx";
+import TypeBadge from "../components/pokemon/TypeBadge.jsx";
 
 export default function PokemonDetail() {
   const { id } = useParams();
@@ -74,28 +75,36 @@ export default function PokemonDetail() {
         alt={`Artwork of ${pokemon.name}`}
         className="mx-auto h-64 w-64 object-contain"
       />
-      <p>#{String(pokemon.id).padStart(4, "0")}</p>
-      <h1 className="text-3xl font-bold capitalize">{pokemon.name}</h1>
-      <p className="capitalize">{pokemon.types.join(" / ")}</p>
-      <p>Height: {pokemon.height} m</p>
-      <p>Weight: {pokemon.weight} kg</p>
-      <TeamButton pokemon={pokemon} />
-      <Link
-        to={`/compare?left=${pokemon.id}`}
-        className="mt-2 inline-block rounded border px-3 py-2"
-      >
-        Compare
-      </Link>
+      <div className="flex flex-col md:flex-row gap-10">
+        <div className="">
+          <p>#{String(pokemon.id).padStart(4, "0")}</p>
+          <h1 className="text-3xl font-bold capitalize">{pokemon.name}</h1>
+          <div className="flex gap-2">
+            {pokemon.types.map((type) => (
+              <TypeBadge key={type} type={type} />
+            ))}
+          </div>
+          <p>Height: {pokemon.height} m</p>
+          <p>Weight: {pokemon.weight} kg</p>
+          <TeamButton pokemon={pokemon} />
+          <Link
+            to={`/compare?left=${pokemon.id}`}
+            className="mt-2 inline-block rounded border px-3 py-2"
+          >
+            Compare
+          </Link>
+        </div>
 
-      <section className="mt-6 space-y-2">
-        <h2 className="text-xl font-bold">Base stats</h2>
-        {Object.entries(pokemon.stats).map(([name, value]) => (
-          <StatBar key={name} label={name} value={value} />
-        ))}
-        <p className="font-bold">
-          Total: {Object.values(pokemon.stats).reduce((sum, v) => sum + v, 0)}
-        </p>
-      </section>
+        <section className="mt-6 space-y-2 flex-1">
+          <h2 className="text-xl font-bold">Base stats</h2>
+          {Object.entries(pokemon.stats).map(([name, value]) => (
+            <StatBar key={name} label={name} value={value} />
+          ))}
+          <p className="font-bold">
+            Total: {Object.values(pokemon.stats).reduce((sum, v) => sum + v, 0)}
+          </p>
+        </section>
+      </div>
       <TypeMatchups types={pokemon.types} />
       <PokemonFacts key={pokemon.id} pokemon={pokemon} />
     </article>

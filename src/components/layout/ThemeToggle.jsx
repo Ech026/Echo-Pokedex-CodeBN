@@ -27,9 +27,28 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={handleClick}
-      className="rounded border px-3 py-2"
+      aria-label={`Switch to ${nextTheme} theme`}
+      className="rounded-lg border bg-surface p-2"
     >
-      Switch to {nextTheme} theme
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="h-6 w-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {theme === "light" ? (
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        ) : (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" />
+          </>
+        )}
+      </svg>
     </button>
   );
 }

@@ -40,7 +40,7 @@ export default function Team() {
           return (
             <li
               key={pokemon?.id ?? `empty-${i}`}
-              className="rounded-xl border p-4 text-center"
+              className="rounded-xl border bg-surface p-4 text-center"
             >
               {pokemon ? (
                 <>
@@ -92,7 +92,7 @@ export default function Team() {
             return (
               <li
                 key={pokemon.id}
-                className="rounded-xl border p-3 text-center"
+                className="rounded-xl border bg-surface p-3 text-center"
               >
                 <img
                   src={pokemon.image}

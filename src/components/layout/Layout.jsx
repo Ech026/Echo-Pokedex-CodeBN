@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Outlet } from "react-router";
 import Header from "./Header.jsx";
+import Footer from "./Footer.jsx";
 
 export default function Layout() {
   const mainRef = useRef(null);
@@ -28,9 +29,7 @@ export default function Layout() {
       >
         <Outlet />
       </main>
-      <footer className="border-t p-4 text-center text-sm">
-        Data from PokéAPI
-      </footer>
+      <Footer />
     </div>
   );
 }
