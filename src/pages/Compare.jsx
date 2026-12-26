@@ -5,12 +5,13 @@ import { useTeam } from "../context/TeamContext.js";
 import sample from "../data/classroom-pokemon.json";
 import useDocumentTitle from "../hooks/useDocumentTitle.js";
 import CompareStats from "../components/pokemon/CompareStats.jsx";
+import TypeBadge from "../components/pokemon/TypeBadge.jsx";
 
 function Side({ label, pokemon, otherId, options, onSelect }) {
   const total = Object.values(pokemon.stats).reduce((sum, v) => sum + v, 0);
 
   return (
-    <section className="rounded-xl border p-4 text-center">
+    <section className="rounded-xl border p-4 text-center bg-surface">
       <label className="block">
         {label}
         <select
@@ -31,7 +32,11 @@ function Side({ label, pokemon, otherId, options, onSelect }) {
         className="mx-auto h-40 w-40 object-contain"
       />
       <h2 className="text-xl font-bold capitalize">{pokemon.name}</h2>
-      <p className="capitalize">{pokemon.types.join(" / ")}</p>
+      <div className="flex justify-center gap-2">
+        {pokemon.types.map((type) => (
+          <TypeBadge key={type} type={type} />
+        ))}
+      </div>{" "}
       <p>Base stat total: {total}</p>
     </section>
   );

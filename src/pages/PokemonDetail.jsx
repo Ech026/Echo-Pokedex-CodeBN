@@ -59,7 +59,7 @@ export default function PokemonDetail() {
           </button>
         )}
         <Link to="/" className="underline">
-          Back to field guide
+          <span>←</span>Back to field guide
         </Link>
       </>
     );
@@ -68,7 +68,7 @@ export default function PokemonDetail() {
   return (
     <article>
       <Link to="/" className="underline">
-        Back to field guide
+        <span>←</span>Back to field guide
       </Link>
       <img
         src={pokemon.image}

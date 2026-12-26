@@ -4,6 +4,7 @@ import { useTeam } from "../context/TeamContext.js";
 import useDocumentTitle from "../hooks/useDocumentTitle.js";
 import sample from "../data/classroom-pokemon.json";
 import TeamAnalysis from "../components/pokemon/TeamAnalysis.jsx";
+import TypeBadge from "../components/pokemon/TypeBadge.jsx";
 
 export default function Team() {
   useDocumentTitle("Team builder");
@@ -55,7 +56,11 @@ export default function Team() {
                   >
                     {pokemon.name}
                   </Link>
-                  <p className="capitalize">{pokemon.types.join(" / ")}</p>
+                  <div>
+                    {pokemon.types.map((type) => (
+                      <TypeBadge key={type} type={type} />
+                    ))}
+                  </div>
                   <button
                     type="button"
                     onClick={() => remove(pokemon.id)}
@@ -71,7 +76,7 @@ export default function Team() {
                   onClick={goToPicker}
                   className="min-h-32 w-full"
                 >
-                  Empty slot {i + 1}: add a Pokémon
+                  Empty slot {i + 1}: <br /> add a Pokémon
                 </button>
               )}
             </li>
