@@ -11,7 +11,7 @@ export default function TeamButton({ pokemon }) {
         type="button"
         disabled={full}
         onClick={() => (onTeam ? remove(pokemon.id) : add(pokemon))}
-        className="rounded border px-3 py-2 disabled:opacity-40"
+        className="rounded border px-3 py-2 bg-page disabled:opacity-40"
       >
         {onTeam ? "Remove from team" : "Add to team"}
       </button>

@@ -13,17 +13,23 @@ export default function Header() {
   const { team } = useTeam();
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b p-4 bg-surface">
-      <p className="text-lg font-bold">Pokédex Field Guide</p>
-      <nav aria-label="Main">
-        <ul className="flex flex-wrap gap-2">
+    <header className="flex flex-wrap items-center justify-between gap-2 border-b p-3 sm:gap-4 sm:p-4 bg-surface">
+      <p className="font-bold sm:text-lg">Pokédex Field Guide</p>
+
+      <nav
+        aria-label="Main"
+        className="order-last w-full sm:order-none sm:w-auto"
+      >
+        <ul className="grid grid-cols-4 gap-1 sm:flex sm:gap-2">
           {links.map(({ to, label }) => (
             <li key={to}>
               <NavLink
                 to={to}
                 end={to === "/"}
                 className={({ isActive }) =>
-                  `block px-3 py-2 ${isActive ? "font-bold underline underline-offset-4" : ""}`
+                  `flex h-full min-h-11 items-center justify-center px-1 text-center text-sm sm:px-3 sm:text-base ${
+                    isActive ? "font-bold underline underline-offset-4" : ""
+                  }`
                 }
               >
                 {to === "/team" ? `${label} (${team.length})` : label}
@@ -32,6 +38,7 @@ export default function Header() {
           ))}
         </ul>
       </nav>
+
       <ThemeToggle />
     </header>
   );

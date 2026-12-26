@@ -8,6 +8,7 @@ import TypeMatchups from "../components/pokemon/TypeMatchups.jsx";
 import PokemonFacts from "../components/pokemon/PokemonFacts.jsx";
 import TeamButton from "../components/pokemon/TeamButton.jsx";
 import TypeBadge from "../components/pokemon/TypeBadge.jsx";
+import useFavicon from "../hooks/useFavicon.js";
 
 export default function PokemonDetail() {
   const { id } = useParams();
@@ -21,7 +22,7 @@ export default function PokemonDetail() {
   const pokemon = valid && !loading ? result.pokemon : null;
 
   useDocumentTitle(pokemon ? pokemon.name : `Pokémon #${id}`);
-
+  useFavicon(pokemon?.image);
   useEffect(() => {
     if (!valid) return;
     const controller = new AbortController();
@@ -64,22 +65,29 @@ export default function PokemonDetail() {
       </>
     );
   }
+  const card = "rounded-xl border bg-surface p-4 shadow-sm";
 
   return (
-    <article>
-      <Link to="/" className="underline">
-        <span>←</span>Back to field guide
-      </Link>
-      <img
-        src={pokemon.image}
-        alt={`Artwork of ${pokemon.name}`}
-        className="mx-auto h-64 w-64 object-contain"
-      />
-      <div className="flex flex-col md:flex-row gap-10">
-        <div className="">
+    <article className="space-y-4">
+      <div>
+        <Link to="/" className="underline">
+          <span aria-hidden="true">← </span>Back to field guide
+        </Link>
+      </div>
+
+      <div className={card}>
+        <img
+          src={pokemon.image}
+          alt={`Artwork of ${pokemon.name}`}
+          className="mx-auto h-64 w-64 object-contain"
+        />
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-[minmax(14rem,1fr)_2fr]">
+        <div className={card}>
           <p>#{String(pokemon.id).padStart(4, "0")}</p>
           <h1 className="text-3xl font-bold capitalize">{pokemon.name}</h1>
-          <div className="flex gap-2">
+          <div className="my-2 flex gap-2">
             {pokemon.types.map((type) => (
               <TypeBadge key={type} type={type} />
             ))}
@@ -89,13 +97,13 @@ export default function PokemonDetail() {
           <TeamButton pokemon={pokemon} />
           <Link
             to={`/compare?left=${pokemon.id}`}
-            className="mt-2 inline-block rounded border px-3 py-2"
+            className="mt-2 inline-block rounded border bg-page px-3 py-2"
           >
             Compare
           </Link>
         </div>
 
-        <section className="mt-6 space-y-2 flex-1">
+        <section className={`${card} space-y-2`}>
           <h2 className="text-xl font-bold">Base stats</h2>
           {Object.entries(pokemon.stats).map(([name, value]) => (
             <StatBar key={name} label={name} value={value} />
@@ -105,8 +113,13 @@ export default function PokemonDetail() {
           </p>
         </section>
       </div>
-      <TypeMatchups types={pokemon.types} />
-      <PokemonFacts key={pokemon.id} pokemon={pokemon} />
+
+      <div className={`${card} [&>section]:mt-0`}>
+        <TypeMatchups types={pokemon.types} />
+      </div>
+      <div className={`${card} [&>section]:mt-0`}>
+        <PokemonFacts key={pokemon.id} pokemon={pokemon} />
+      </div>
     </article>
   );
 }
